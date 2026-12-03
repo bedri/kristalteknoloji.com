@@ -56,6 +56,16 @@ const { locale } = useLocale()
                 {{ t('nav.contact') }}
               </NuxtLink>
             </li>
+            <li>
+              <NuxtLink to="/privacy" class="text-sm text-[#52565b] dark:text-[#9ea2a8] hover:text-[#00bed6] transition-colors duration-200">
+                {{ t('footer.privacy') }}
+              </NuxtLink>
+            </li>
+            <li>
+              <NuxtLink to="/terms" class="text-sm text-[#52565b] dark:text-[#9ea2a8] hover:text-[#00bed6] transition-colors duration-200">
+                {{ t('footer.terms') }}
+              </NuxtLink>
+            </li>
           </ul>
         </div>
 
