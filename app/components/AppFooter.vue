@@ -168,6 +168,36 @@ const { locale } = useLocale()
             </li>
             <li>
               <a
+                href="https://wallet.kristalteknoloji.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-sm text-[#52565b] dark:text-[#9ea2a8] hover:text-[#00bed6] transition-colors duration-200"
+              >
+                KRISTA Web Wallet
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://mescal.kristalteknoloji.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-sm text-[#52565b] dark:text-[#9ea2a8] hover:text-[#00bed6] transition-colors duration-200"
+              >
+                MESCAL Smart Contracts
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://treasury.kristalteknoloji.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-sm text-[#52565b] dark:text-[#9ea2a8] hover:text-[#00bed6] transition-colors duration-200"
+              >
+                Treasury Governance Portal
+              </a>
+            </li>
+            <li>
+              <a
                 href="https://fastchange.exchange"
                 target="_blank"
                 rel="noopener noreferrer"
