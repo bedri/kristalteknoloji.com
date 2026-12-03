@@ -1,3 +1,6 @@
+import fs from 'node:fs/promises'
+import os from 'node:os'
+import path from 'node:path'
 import { defineEventHandler, readBody, createError, getRequestHeader, getRequestIP, setResponseHeader } from 'h3'
 import {
   isAllowedFetchSite,
@@ -90,12 +93,50 @@ export default defineEventHandler(async (event) => {
   }
 
   const { name, email, subject, message } = validation.data
+  const receivedAt = new Date().toISOString()
 
-  // 4. Privacy-preserving server log (PII scrubbed & CRLF sanitized)
+  // 4. Durably persist inquiry locally so submissions are never dropped
+  const inboxPath =
+    process.env.CONTACT_INBOX_PATH ||
+    path.join(os.homedir(), '.kristalteknoloji-data', 'contact-messages.jsonl')
+  try {
+    await fs.mkdir(path.dirname(inboxPath), { recursive: true, mode: 0o700 })
+    const entry = JSON.stringify({
+      timestamp: receivedAt,
+      clientIp,
+      name,
+      email,
+      subject,
+      message
+    })
+    await fs.appendFile(inboxPath, `${entry}\n`, { encoding: 'utf8', mode: 0o600 })
+  } catch (err) {
+    console.error('[Contact] Failed to persist contact submission to inbox file:', err)
+    throw createError({
+      statusCode: 500,
+      statusMessage: 'Unable to store contact message at this time. Please retry or email directly.'
+    })
+  }
+
+  const webhookUrl = process.env.CONTACT_WEBHOOK_URL?.trim()
+  if (webhookUrl) {
+    try {
+      await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ timestamp: receivedAt, name, email, subject, message }),
+        signal: AbortSignal.timeout(4000)
+      })
+    } catch (err) {
+      console.error('[Contact] Webhook delivery failed (saved locally):', err)
+    }
+  }
+
+  // 5. Privacy-preserving server log (PII scrubbed & CRLF sanitized)
   console.info(
     JSON.stringify({
       event: 'contact_message_received',
-      timestamp: new Date().toISOString(),
+      timestamp: receivedAt,
       sender: `${maskName(name)} <${maskEmail(email)}>`,
       subjectLength: subject.length,
       messageLength: message.length

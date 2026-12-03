@@ -12,24 +12,26 @@ const logContainer = ref(null)
 const wrapperEl = ref(null)
 
 const nodeSpecs = [
-  { name: 'KristalNode-Alpha', track: 'MN • 4.200 KRISTA', trackEn: 'MN • 4,200 KRISTA' },
-  { name: 'Nebula-Base', track: 'MN • 4.200 KRISTA', trackEn: 'MN • 4,200 KRISTA' },
-  { name: 'Velvet-Gate-03', track: 'MN • 4.200 KRISTA', trackEn: 'MN • 4,200 KRISTA' },
-  { name: 'KristaNode-Delta', track: 'MN • 4.200 KRISTA', trackEn: 'MN • 4,200 KRISTA' },
-  { name: 'Horizon-CL-01', track: 'COIN-LOCK • 250 KRISTA', trackEn: 'COIN-LOCK • 250 KRISTA' },
-  { name: 'Iceberg-CL-02', track: 'COIN-LOCK • 250 KRISTA', trackEn: 'COIN-LOCK • 250 KRISTA' },
-  { name: 'Prism-CL-03', track: 'COIN-LOCK • 250 KRISTA', trackEn: 'COIN-LOCK • 250 KRISTA' },
-  { name: 'Quantum-CL-04', track: 'COIN-LOCK • 250 KRISTA', trackEn: 'COIN-LOCK • 250 KRISTA' },
-  { name: 'Aurora-FE-01', track: 'FREE ENTRY • 0 KRISTA (150 CAP)', trackEn: 'FREE ENTRY • 0 KRISTA (150 CAP)' },
-  { name: 'Cobalt-FE-02', track: 'FREE ENTRY • 0 KRISTA (150 CAP)', trackEn: 'FREE ENTRY • 0 KRISTA (150 CAP)' },
-  { name: 'Vertex-FE-03', track: 'FREE ENTRY • 0 KRISTA (150 CAP)', trackEn: 'FREE ENTRY • 0 KRISTA (150 CAP)' },
-  { name: 'Zenith-FE-04', track: 'FREE ENTRY • 0 KRISTA (150 CAP)', trackEn: 'FREE ENTRY • 0 KRISTA (150 CAP)' }
+  { name: 'KristaNode-Alpha', isMn: true, track: 'MN • 4.200 KRISTA', trackEn: 'MN • 4,200 KRISTA' },
+  { name: 'Nebula-Base', isMn: true, track: 'MN • 4.200 KRISTA', trackEn: 'MN • 4,200 KRISTA' },
+  { name: 'Velvet-Gate-03', isMn: true, track: 'MN • 4.200 KRISTA', trackEn: 'MN • 4,200 KRISTA' },
+  { name: 'KristaNode-Delta', isMn: true, track: 'MN • 4.200 KRISTA', trackEn: 'MN • 4,200 KRISTA' },
+  { name: 'KristaNode-Echo', isMn: true, track: 'MN • 4.200 KRISTA', trackEn: 'MN • 4,200 KRISTA' },
+  { name: 'Horizon-CL-01', isMn: false, track: 'COIN-LOCK • 250 KRISTA', trackEn: 'COIN-LOCK • 250 KRISTA' },
+  { name: 'Iceberg-CL-02', isMn: false, track: 'COIN-LOCK • 250 KRISTA', trackEn: 'COIN-LOCK • 250 KRISTA' },
+  { name: 'Prism-CL-03', isMn: false, track: 'COIN-LOCK • 250 KRISTA', trackEn: 'COIN-LOCK • 250 KRISTA' },
+  { name: 'Quantum-CL-04', isMn: false, track: 'COIN-LOCK • 250 KRISTA', trackEn: 'COIN-LOCK • 250 KRISTA' },
+  { name: 'Aurora-FE-01', isMn: false, track: 'FREE ENTRY • 0 KRISTA (150 CAP)', trackEn: 'FREE ENTRY • 0 KRISTA (150 CAP)' },
+  { name: 'Cobalt-FE-02', isMn: false, track: 'FREE ENTRY • 0 KRISTA (150 CAP)', trackEn: 'FREE ENTRY • 0 KRISTA (150 CAP)' },
+  { name: 'Vertex-FE-03', isMn: false, track: 'FREE ENTRY • 0 KRISTA (150 CAP)', trackEn: 'FREE ENTRY • 0 KRISTA (150 CAP)' },
+  { name: 'Zenith-FE-04', isMn: false, track: 'FREE ENTRY • 0 KRISTA (150 CAP)', trackEn: 'FREE ENTRY • 0 KRISTA (150 CAP)' }
 ]
 
 const validators = ref(
   nodeSpecs.map((spec, i) => ({
     id: i,
     name: spec.name,
+    isMn: spec.isMn,
     track: spec.track,
     trackEn: spec.trackEn,
     role: locale.value === 'tr' ? spec.track : spec.trackEn,
@@ -102,26 +104,24 @@ const runSimulationStep = () => {
         v.distance = null
       })
 
-      const selectedIndices = []
-      while (selectedIndices.length < 5) {
-        const idx = Math.floor(Math.random() * validators.value.length)
-        if (!selectedIndices.includes(idx)) {
-          selectedIndices.push(idx)
-        }
-      }
-
-      selectedIndices.forEach(idx => {
-        const v = validators.value[idx]
+      // KTIP-0016 strict role separation: only registered Masternodes (indices 0..4) form the 4/5 BLS LLMQ quorum
+      const mnPool = validators.value.filter(v => v.isMn)
+      const selectedMns = mnPool.slice(0, 5)
+      selectedMns.forEach(v => {
         v.isActive = true
-        const baseTrack = (isTr ? v.track : v.trackEn).split(' • ')[0]
-        v.role = isTr ? `AKTİF QUORUM (${baseTrack})` : `ACTIVE QUORUM (${baseTrack})`
+        v.role = isTr ? '4/5 BLS LLMQ (SADECE MN)' : '4/5 BLS LLMQ (MN ONLY)'
         v.ticket = isTr ? 'BLS12-381 bekliyor...' : 'Awaiting BLS12-381...'
+      })
+
+      validators.value.filter(v => !v.isMn).forEach(v => {
+        const baseTrack = (isTr ? v.track : v.trackEn).split(' • ')[0]
+        v.role = isTr ? `ADAM 5+5 (${baseTrack})` : `ADAM 5+5 (${baseTrack})`
       })
 
       addLog(
         isTr
-          ? 'ADAM_MN_COORD_V6: KTIP-0016 5+5 ADAM (5 Coin-Lock [250] + 5 Ücretsiz [0 KRISTA, 150 cap]), 100% MN Koordinatör ve 5 aktif LLMQ üyesi seçildi.'
-          : 'ADAM_MN_COORD_V6: KTIP-0016 5+5 ADAM (5 Coin-Lock [250] + 5 Free Entry [0 KRISTA, 150 cap]), 100% MN Coordinator & 5 active LLMQ members elected.',
+          ? 'ADAM_MN_COORD_V6: Sadece 5 Masternode 4/5 BLS LLMQ için seçildi; 5 Coin-Lock + 5 Free Entry ayrı ADAM madenci komitesini oluşturur.'
+          : 'ADAM_MN_COORD_V6: 5 Masternodes elected for 4/5 BLS LLMQ only; 5 Coin-Lock + 5 Free Entry form the separate ADAM miner committee.',
         'alert'
       )
       simStep.value = 1
