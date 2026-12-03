@@ -214,8 +214,8 @@ const networkMetrics = computed(() => [
   },
   {
     code: 'METRIC // 02',
-    value: '7+1+3',
-    unit: '11 + 1 NODES',
+    value: '5+5',
+    unit: '10 ADAM + LLMQ',
     label: t('home.masternodes'),
     sub: t('home.masternodeCollateral')
   },
@@ -238,7 +238,7 @@ const networkMetrics = computed(() => [
 const coreTechnologies = computed(() => [
   {
     code: 'ARCH // 01',
-    tag: '7+1+3 • 17 ALGO • 4,080 PERM',
+    tag: '5+5 KTIP-0016 • 17 ALGO • 4,080 PERM',
     title: t('home.adam.title'),
     desc: t('home.adam.desc'),
     to: '/laboratuvar'
@@ -426,8 +426,8 @@ onUnmounted(() => {
 
                 <!-- Technical Frame Footer -->
                 <div class="flex items-center justify-between pt-4 mt-4 border-t border-[#808284]/15 font-mono text-[11px] text-[#808284]">
-                  <span>CORE v1.5.9.0 // PROTO 70983</span>
-                  <span class="text-[#0f141a] dark:text-[#c4c7cc]">ADAM 7+1+3 • POBLS</span>
+                  <span>CORE v2.3.1.0 // PROTO 71009</span>
+                  <span class="text-[#0f141a] dark:text-[#c4c7cc]">KTIP-0016 5+5 • POBLS</span>
                 </div>
               </div>
             </div>

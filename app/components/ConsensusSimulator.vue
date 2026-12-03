@@ -16,13 +16,14 @@ const nodeSpecs = [
   { name: 'Nebula-Base', track: 'MN • 4.200 KRISTA', trackEn: 'MN • 4,200 KRISTA' },
   { name: 'Velvet-Gate-03', track: 'MN • 4.200 KRISTA', trackEn: 'MN • 4,200 KRISTA' },
   { name: 'KristaNode-Delta', track: 'MN • 4.200 KRISTA', trackEn: 'MN • 4,200 KRISTA' },
-  { name: 'Iceberg-MN', track: 'MN • 4.200 KRISTA', trackEn: 'MN • 4,200 KRISTA' },
-  { name: 'Prism-Düğüm-06', track: 'MN • 4.200 KRISTA', trackEn: 'MN • 4,200 KRISTA' },
-  { name: 'Quantum-V', track: 'MN • 4.200 KRISTA', trackEn: 'MN • 4,200 KRISTA' },
-  { name: 'Horizon-CoinLock', track: 'COIN-LOCK • 250 KRISTA', trackEn: 'COIN-LOCK • 250 KRISTA' },
-  { name: 'Aurora-PoW-01', track: 'POW-LOCK • 10 KRISTA', trackEn: 'POW-LOCK • 10 KRISTA' },
-  { name: 'Cobalt-PoW-02', track: 'POW-LOCK • 10 KRISTA', trackEn: 'POW-LOCK • 10 KRISTA' },
-  { name: 'Vertex-OpenPoW', track: 'OPEN POW • 240 KEY (15-BIT)', trackEn: 'OPEN POW • 240 KEY (15-BIT)' }
+  { name: 'Horizon-CL-01', track: 'COIN-LOCK • 250 KRISTA', trackEn: 'COIN-LOCK • 250 KRISTA' },
+  { name: 'Iceberg-CL-02', track: 'COIN-LOCK • 250 KRISTA', trackEn: 'COIN-LOCK • 250 KRISTA' },
+  { name: 'Prism-CL-03', track: 'COIN-LOCK • 250 KRISTA', trackEn: 'COIN-LOCK • 250 KRISTA' },
+  { name: 'Quantum-CL-04', track: 'COIN-LOCK • 250 KRISTA', trackEn: 'COIN-LOCK • 250 KRISTA' },
+  { name: 'Aurora-FE-01', track: 'FREE ENTRY • 0 KRISTA (150 CAP)', trackEn: 'FREE ENTRY • 0 KRISTA (150 CAP)' },
+  { name: 'Cobalt-FE-02', track: 'FREE ENTRY • 0 KRISTA (150 CAP)', trackEn: 'FREE ENTRY • 0 KRISTA (150 CAP)' },
+  { name: 'Vertex-FE-03', track: 'FREE ENTRY • 0 KRISTA (150 CAP)', trackEn: 'FREE ENTRY • 0 KRISTA (150 CAP)' },
+  { name: 'Zenith-FE-04', track: 'FREE ENTRY • 0 KRISTA (150 CAP)', trackEn: 'FREE ENTRY • 0 KRISTA (150 CAP)' }
 ]
 
 const validators = ref(
@@ -42,16 +43,16 @@ const validators = ref(
 const steps = computed(() =>
   locale.value === 'tr'
     ? [
-        { id: 0, code: '01', label: 'ADAM 7+1+3 • 4.200:250:10 VRF' },
-        { id: 1, code: '02', label: 'KTDIP3 BLS12-381 LLMQ' },
+        { id: 0, code: '01', label: 'KTIP-0016 5+5 • ADAM_MN_COORD_V6' },
+        { id: 1, code: '02', label: 'KTDIP3 O(1) 99B BLS LLMQ' },
         { id: 2, code: '03', label: 'XOR Mesafe & 4.080 3-Perm' },
-        { id: 3, code: '04', label: 'Proposer & Eşit Model D' }
+        { id: 3, code: '04', label: 'Proposer & Model D 45/35/20' }
       ]
     : [
-        { id: 0, code: '01', label: 'ADAM 7+1+3 • 4,200:250:10 VRF' },
-        { id: 1, code: '02', label: 'KTDIP3 BLS12-381 LLMQ' },
+        { id: 0, code: '01', label: 'KTIP-0016 5+5 • ADAM_MN_COORD_V6' },
+        { id: 1, code: '02', label: 'KTDIP3 O(1) 99B BLS LLMQ' },
         { id: 2, code: '03', label: 'XOR Distance & 4,080 3-Perm' },
-        { id: 3, code: '04', label: 'Proposer & Equal Model D' }
+        { id: 3, code: '04', label: 'Proposer & Model D 45/35/20' }
       ]
 )
 
@@ -119,8 +120,8 @@ const runSimulationStep = () => {
 
       addLog(
         isTr
-          ? 'ADAM_FAIR_COORD_V4: 7+1+3 Komitesi (7 MN + 1 Coin-Lock + 2 Funded PoW + 1 Open PoW) ve 4.200:250:10 Orantılı VRF (≥%75 MN tabanı) hazır; 5 aktif LLMQ üyesi seçildi.'
-          : 'ADAM_FAIR_COORD_V4: 7+1+3 Committee (7 MN + 1 Coin-Lock + 2 Funded PoW + 1 Open PoW) & 4,200:250:10 Proportional VRF (≥75% MN floor) ready; 5 active LLMQ members elected.',
+          ? 'ADAM_MN_COORD_V6: KTIP-0016 5+5 ADAM (5 Coin-Lock [250] + 5 Ücretsiz [0 KRISTA, 150 cap]), 100% MN Koordinatör ve 5 aktif LLMQ üyesi seçildi.'
+          : 'ADAM_MN_COORD_V6: KTIP-0016 5+5 ADAM (5 Coin-Lock [250] + 5 Free Entry [0 KRISTA, 150 cap]), 100% MN Coordinator & 5 active LLMQ members elected.',
         'alert'
       )
       simStep.value = 1
@@ -136,8 +137,8 @@ const runSimulationStep = () => {
       })
       addLog(
         isTr
-          ? 'KTDIP3 PoBLS (supranational/blst): 3/5–8/15 dinamik LLMQ operatör eşik imzaları (yalnızca aktif imzacı %10, -5/+5 PoSe) doğrulandı.'
-          : 'KTDIP3 PoBLS (supranational/blst): Dynamic 3-of-5 to 8-of-15 LLMQ operator threshold signatures (signer-only 10%, -5/+5 PoSe) verified.',
+          ? 'KTDIP3 PoBLS (supranational/blst): 4/5–11/15 dinamik 2/3+1 BFT LLMQ O(1) 99B eşik imzaları (lag-1 "KTLQ", -5/+5 PoSe) doğrulandı.'
+          : 'KTDIP3 PoBLS (supranational/blst): Dynamic 4/5–11/15 2/3+1 BFT LLMQ O(1) 99B threshold signatures (lag-1 "KTLQ", -5/+5 PoSe) verified.',
         'system'
       )
       simStep.value = 2
@@ -180,8 +181,8 @@ const runSimulationStep = () => {
         )
         addLog(
           isTr
-            ? `Blok #${currentBlockHeight.value} eklendi. Model D (%93 Net Havuz: %35 MN / %40 Eşit [%40/11] / %15 Üretici [%12+%3] / %10 LLMQ) dağıtıldı.`
-            : `Block #${currentBlockHeight.value} sealed. Model D Equal-Pay (93% Net: 35% MN / 40% [40%/11] / 15% Producer [12%+3%] / 10% LLMQ) distributed.`,
+            ? `Blok #${currentBlockHeight.value} eklendi. Model D (%93 Net Havuz: %45 MN [%10+%35 LLMQ, M<25 geçiş] / %35+ ADAM / %20 Üretici [%17+%3]) & KTIP-0015 rewarddb işlendi.`
+            : `Block #${currentBlockHeight.value} sealed. Model D (93% Net Pool: 45% MN [10%+35% LLMQ, M<25 ramp] / 35%+ ADAM / 20% Producer [17%+3%]) & KTIP-0015 rewarddb settled.`,
           'system'
         )
       }
@@ -214,8 +215,8 @@ onMounted(() => {
   addLog(isTr ? 'Simülatör başlatılıyor...' : 'Initializing consensus simulator...', 'system')
   addLog(
     isTr
-      ? 'PoBLS Kripto Loterisi & ADAM 7+1+3 simülasyonu çalışıyor.'
-      : 'Running PoBLS Crypto Lottery & ADAM 7+1+3 simulation.',
+      ? 'PoBLS Kripto Loterisi & KTIP-0016 5+5 ADAM simülasyonu çalışıyor.'
+      : 'Running PoBLS Crypto Lottery & KTIP-0016 5+5 ADAM simulation.',
     'system'
   )
   runSimulationStep()

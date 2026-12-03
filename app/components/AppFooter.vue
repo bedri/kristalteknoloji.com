@@ -179,7 +179,7 @@ const { locale } = useLocale()
         <div class="flex items-center gap-4 font-mono text-[11px]">
           <span class="inline-flex items-center gap-1.5 text-[#52565b] dark:text-[#9ea2a8]">
             <span class="w-2 h-2 rounded-full bg-[#00bed6]" aria-hidden="true"></span>
-            KRISTA Core v1.5.9.0 (Proto 70983) • ADAM 7+1+3 • KTDIP3 PoBLS • MESCAL v2 • BIP324
+            KRISTA Core v2.3.1.0 (Proto 71009) • KTIP-0016 5+5 ADAM • KTDIP3 PoBLS • MESCAL v2 • BIP324
           </span>
         </div>
       </div>

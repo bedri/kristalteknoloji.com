@@ -23,25 +23,25 @@ export const translations: Record<string, any> = {
       description: 'Ultra hızlı kooperatif konsensüs, Boneh-Lynn-Shacham (BLS) eşik çekilişleri ve gaz ücreti bulunmayan görsel akıllı sözleşmeler sunan yeni nesil blokzincir mimarisi.',
       exploreBtn: 'Özellikleri İncele',
       masternodes: 'Aktif Doğrulayıcı Komitesi',
-      masternodeCollateral: '4.200 KRISTA Teminat • 250 / 10 / 0 KRISTA Lock',
+      masternodeCollateral: '4.200 KRISTA MN • 250 / 0 KRISTA (150 Cap) ADAM',
       circulatingSupply: 'Maksimum Arz (0 Premine)',
       hardcap: '210M KRISTA • %93 Net Ödül Havuzu',
       tps: 'Ağ Kesinlik Süresi',
-      blockSpacing: '30sn Blok • Model D (%35/%40/%15/%10)',
+      blockSpacing: '30sn Blok • Model D (%45/%35/%20)',
       coreTechTitle: 'Çekirdek Teknolojiler',
-      coreTechSubtitle: 'KristaTech Core v1.5.9.0 (Proto 70983) ağına güç veren yenilikçi mühendislik çalışmaları.',
+      coreTechSubtitle: 'KristaTech Core v2.3.1.0 (Proto 71009) ağına güç veren yenilikçi mühendislik çalışmaları.',
       viewTechBtn: 'Ayrıntıları İncele',
       adam: {
-        title: 'ADAM Konsensüsü (7+1+3 Dual-Track)',
-        desc: 'Doğrulanabilir rastgele işlevler (VRF) ve döngüsel tohum (rolling-seed) mekanizması kullanan konsensüs modeli. Her turda 7+1+3 Dual-Track komitesi (7 Masternode, 1 izole 250 KRISTA Coin-Lock, 2 Fonlu 10 KRISTA PoW-Lock ve 1 kalıcı 0 KRISTA Açık PoW) ile 4.200:250:10 orantılı teminat ağırlıklı VRF koordinatörü (ADAM_FAIR_COORD_V4, en az %75 MN tabanı) seçer; 17 tek geçişli algoritma ve 4.080 3’lü permütasyon VRF yapısını kullanır (X11KVS yalnızca PoW Kaydı içindir).'
+        title: 'ADAM Konsensüsü (KTIP-0016 5+5)',
+        desc: 'Doğrulanabilir rastgele işlevler (VRF) ve döngüsel tohum (rolling-seed) mekanizması kullanan konsensüs modeli. KTIP-0016 ile tam rol ayrımı uygular: MN’ler madencilik dışında tutulur, 10 KRISTA PoW-Lock emeklidir; 5+5 yapılı 10-koltuklu ADAM komitesi (5 × 250 KRISTA Coin-Lock + 5 × 0 KRISTA Ücretsiz Katılım [150 madenci kapasitesi, 240 blok kira]) ile %100 MN tabanlı ADAM_MN_COORD_V6 koordinatörü seçer; 17 tek geçişli algoritma ve 4.080 3’lü permütasyon VRF yapısını kullanır (X11KVS yalnızca PoW Kaydı içindir).'
       },
       pobls: {
         title: 'Proof of BLS (PoBLS)',
-        desc: 'supranational/blst kütüphanesi, KTDIP3 (wallet.dat mnmeta) deterministik operatör anahtarları ve BIP324 şifreli P2P v2 ile güçlendirilmiş kesinlik katmanı. Blok 4.800’de 4.080’li PoMBL v12 permütasyonu, Blok 5.000 itibarıyla da 3/5’ten 8/15’e dinamik BLS12-381 LLMQ kesinlik quorumu (yalnızca aktif imzacılara 1 blok gecikmeli %10 ödül, -5/+5 PoSe) devreye girer.'
+        desc: 'supranational/blst kütüphanesi, KTDIP3 (wallet.dat mnmeta) deterministik operatör anahtarları ve BIP324 şifreli P2P v2 ile güçlendirilmiş kesinlik katmanı. UPGRADE_MODELD (Mainnet #200) sonrası 4/5’ten 11/15’e dinamik 2/3+1 BFT BLS12-381 LLMQ kesinlik quorumu (O(1) 99B Kompakt BLS, 1 blok gecikmeli "KTLQ" %35’e kadar aktif imzacı ödülü [M < 25 iken M/25 kademeli geçiş], -5/+5 PoSe) devreye girer.'
       },
       mescal: {
         title: 'MESCAL Sözleşmeleri',
-        desc: 'Öngörülebilir dijital anlaşmalar için gaz açık artırması olmayan deterministik MESCAL v2 Taproot (kt1p... Bech32m) ve CScript (CMescal) akıllı sözleşme motoru. Cüzdan içi JSON/YAML görsel tasarımcısı ve BIP174 PSBT desteğiyle 250 KRISTA Coin-Lock, 10 KRISTA Fonlu PoW-Lock (2.880 blok CLTV + 20 blok cüzdan tamponu), Blok 2.500+ kalıcı 0 KRISTA Açık PoW, M-of-N çoklu imza, zaman kilidi, vesting (CSV) ve HTLC atomik takaslarını doğrudan destekler.'
+        desc: 'Öngörülebilir dijital anlaşmalar için gaz açık artırması olmayan deterministik MESCAL v2 Taproot (kt1p... Bech32m, BIP-342 OP_CHECKSIGADD), Native SegWit v0 (kt1q...) ve CScript (CMescal) akıllı sözleşme motoru. Cüzdan içi JSON/YAML görsel tasarımcısı ve BIP174 PSBT desteğiyle 250 KRISTA Coin-Lock, 0 KRISTA Ücretsiz Katılım (Free Entry), M-of-N çoklu imza, zaman kilidi, vesting (CSV) ve HTLC atomik takaslarını doğrudan destekler.'
       },
       heroBadge: 'Yarınları Şekillendiriyoruz',
       heroTitleStart: 'Geleceğin Teknolojik',
@@ -57,7 +57,7 @@ export const translations: Record<string, any> = {
       teaserAboutDesc: 'Fikirleri ve dijital varlıkları en berrak, dayanıklı ve ölçeklenebilir yapılara dönüştürüyoruz. Şeffaf, güvenli ve insan odaklı ekosistemimiz hakkında bilgi edinin.',
       teaserAboutBtn: 'Hakkımızda Detaylı Bilgi',
       teaserProjectsTitle: 'Projelerimiz',
-      teaserProjectsDesc: 'Katman-1 hibrit blokzincirimiz KristaTech (KRISTA), SPV/Electrum 1.4 çoklu cüzdan ekosistemi, Block Explorer v2.1 (OpenAPI & SSE), FastChange Exchange ve yaratıcı Web3 girişimlerimizin yer aldığı geniş teknoloji ekosistemini keşfedin.',
+      teaserProjectsDesc: 'Katman-1 hibrit blokzincirimiz KristaTech (KRISTA), SPV/Electrum 1.4 çoklu cüzdan ekosistemi, Block Explorer v2.3.1 (OpenAPI & SSE), FastChange Exchange ve yaratıcı Web3 girişimlerimizin yer aldığı geniş teknoloji ekosistemini keşfedin.',
       teaserProjectsBtn: 'Ekosistemi Keşfet',
       teaserLabTitle: 'Kristal Laboratuvarı',
       teaserLabDesc: '3D Kristal Tasarımcısını kişiselleştirin veya PoBLS mutabakat loterisi simülatörünü test ederek blokzincir teknolojimizi interaktif olarak deneyimleyin.',
@@ -93,27 +93,27 @@ export const translations: Record<string, any> = {
       desc: 'KristaTech altyapısı üzerinde çalışan, blokzincir deneyimini kolaylaştıran ve zenginleştiren projelerimiz.',
       category: 'Kategori',
       features: 'Özellikler',
-      kristatechDesc: 'Core v1.5.9.0 (Proto 70983) üzerinde çalışan; UPGRADE_FAIRNESS, KTDIP3 deterministik Masternode (wallet.dat mnmeta), BIP324 şifreli P2P v2, 17 tek geçişli algoritma (4.080 3’lü permütasyon), 7+1+3 Dual-Track ADAM konsensüsü, dinamik BLS12-381 LLMQ, eşit paylaşımlı Model D (%35/%40/%15/%10 + %50 Yakım) ve MESCAL v2 Taproot (kt1p...) altyapısını; 9 sekmeli Qt Core, @kristatech/sdk (17 dil), Electrum 1.4 SPV (Lite PWA, Mobil Capacitor, window.krista MV3 Tarayıcı Cüzdanı), MESCAL Web Studio, Treasury Portal ve Miner Manager ekosistemiyle birleştiren hibrit Katman-1 ağı.',
+      kristatechDesc: 'Core v2.3.1.0 (Proto 71009) üzerinde çalışan; UPGRADE_MODELD (#200), KTDIP3 deterministik Masternode (wallet.dat mnmeta), BIP324 şifreli P2P v2, 17 tek geçişli algoritma (4.080 3’lü permütasyon), KTIP-0016 5+5 ADAM konsensüsü (5 Coin-Lock 250 + 5 Ücretsiz 0 KRISTA, 150 kapasite, 240 blok kira, ADAM_MN_COORD_V6), O(1) 99B dinamik 2/3+1 BFT BLS12-381 LLMQ, Model D (%45 MN / %35+ ADAM / %20 Üretici, M < 25 iken 0 enflasyonla kademeli geçiş), KTIP-0015 rewarddb + OP_RETURN <"KTBRN"> ve MESCAL v2 Taproot (kt1p...) / SegWit v0 (kt1q...) altyapısını; 9 sekmeli Qt Core, @kristatech/sdk (17 dil), Electrum 1.4 SPV (Lite PWA, Mobil Capacitor, window.krista MV3 Tarayıcı Cüzdanı), MESCAL Web Studio, Treasury Portal ve Miner Manager ekosistemiyle birleştiren hibrit Katman-1 ağı.',
       activeProjects: 'Aktif Projeler',
       projectsDesc: 'Kendi laboratuvarımızda filizlenen, her biri merkeziyetsiz geleceğe farklı bir perspektif getiren yenilikçi teknoloji girişimlerimiz.',
       kristatech: {
-        category: 'Katman-1 Blokzincir • Core v1.5.9.0',
+        category: 'Katman-1 Blokzincir • Core v2.3.1.0',
         title: 'KristaTech Coin (KRISTA)',
-        text: 'Core v1.5.9.0 (Proto 70983) üzerinde çalışan; UPGRADE_FAIRNESS, KTDIP3 deterministik Masternode (wallet.dat mnmeta), BIP324 şifreli P2P v2, 17 tek geçişli algoritma (4.080 3’lü permütasyon), 7+1+3 Dual-Track ADAM konsensüsü, dinamik BLS12-381 LLMQ, eşit paylaşımlı Model D (%35/%40/%15/%10 + %50 Yakım) ve MESCAL v2 Taproot (kt1p...) altyapısını; 9 sekmeli Qt Core, @kristatech/sdk (17 dil), Electrum 1.4 SPV (Lite PWA, Mobil Capacitor, window.krista MV3 Tarayıcı Cüzdanı), MESCAL Web Studio, Treasury Portal ve Miner Manager ekosistemiyle birleştiren hibrit Katman-1 ağı.',
-        feature1: 'ADAM 7+1+3, KTDIP3 (wallet.dat) & BIP324 P2P',
-        feature2: 'Model D (%35 MN / %40 Eşit Komite / %15 Üretici / %10 LLMQ)',
-        feature3: 'MESCAL v2 Taproot (kt1p...) & Electrum 1.4 SPV Cüzdanlar',
+        text: 'Core v2.3.1.0 (Proto 71009) üzerinde çalışan; UPGRADE_MODELD (#200), KTDIP3 deterministik Masternode (wallet.dat mnmeta), BIP324 şifreli P2P v2, 17 tek geçişli algoritma (4.080 3’lü permütasyon), KTIP-0016 5+5 ADAM konsensüsü (5 Coin-Lock 250 + 5 Ücretsiz 0 KRISTA, 150 kapasite, 240 blok kira, ADAM_MN_COORD_V6), O(1) 99B dinamik 2/3+1 BFT BLS12-381 LLMQ, Model D (%45 MN / %35+ ADAM / %20 Üretici, M < 25 iken 0 enflasyonla kademeli geçiş), KTIP-0015 rewarddb + OP_RETURN <"KTBRN"> ve MESCAL v2 Taproot (kt1p...) / SegWit v0 (kt1q...) altyapısını; 9 sekmeli Qt Core, @kristatech/sdk (17 dil), Electrum 1.4 SPV (Lite PWA, Mobil Capacitor, window.krista MV3 Tarayıcı Cüzdanı), MESCAL Web Studio, Treasury Portal ve Miner Manager ekosistemiyle birleştiren hibrit Katman-1 ağı.',
+        feature1: 'KTIP-0016 5+5 ADAM, KTDIP3 (wallet.dat) & BIP324 P2P',
+        feature2: 'Model D (%45 MN [%10+%35 LLMQ] / %35+ ADAM / %20 Üretici)',
+        feature3: 'MESCAL v2 Taproot (kt1p...), SegWit (kt1q...) & Electrum 1.4 SPV',
         link1: 'KristaTech Coin Ziyaret Et'
       },
       explorer: {
-        category: 'Blokzincir Kaşifi & REST/SSE API v2.1',
+        category: 'Blokzincir Kaşifi & REST/SSE API v2.3.1',
         title: 'KristaTech Block Explorer',
-        text: 'KristaTech ağındaki tüm blokları, transferleri, MESCAL v2 Taproot akıllı sözleşmelerini, Model D ödül dağılımlarını, %50 sahipsiz koltuk yakımlarını (burn) ve 7+1+3 doğrulayıcı analitiğini gerçek zamanlı izlemenizi sağlayan; OpenAPI spesifikasyonlu, SSE canlı akışlı ve cüzdan/borsa uç noktalı Explorer v2.1 arayüzü.',
-        feature1: 'REST & SSE API v2.1 (OpenAPI) + Canlı Akış',
-        feature2: 'Model D, Yakım (Burn) & 7+1+3 Doğrulayıcı Analitiği',
-        feature3: 'Bech32m Taproot (kt1p...), Cüzdan/Borsa & Kontrat API',
+        text: 'KristaTech ağındaki tüm blokları, transferleri, MESCAL v2 Taproot akıllı sözleşmelerini, Model D 45/35/20 + M < 25 LLMQ kademeli geçiş ödüllerini, KTIP-0015 rewarddb ile OP_RETURN <"KTBRN"> yakımlarını (burn) ve KTIP-0016 5+5 doğrulayıcı analitiğini gerçek zamanlı izlemenizi sağlayan; OpenAPI spesifikasyonlu, SSE canlı akışlı ve cüzdan/borsa uç noktalı Explorer v2.3.1 arayüzü.',
+        feature1: 'REST & SSE API v2.3.1 (OpenAPI) + Canlı Akış',
+        feature2: 'Model D 45/35/20, KTIP-0015/KTBRN & 5+5 Doğrulayıcı Analitiği',
+        feature3: 'Taproot (kt1p...), SegWit (kt1q...), Cüzdan/Borsa & Kontrat API',
         link1: 'Kaşifi Başlat',
-        link2: 'API Dokümantasyonu (v2.1)'
+        link2: 'API Dokümantasyonu (v2.3.1)'
       },
       velvet: {
         category: 'Kreatif Web3 Oyun',
@@ -208,43 +208,43 @@ export const translations: Record<string, any> = {
       tech: {
         mescal: {
           tagline: 'MESCAL v2 Taproot (kt1p...) & Deterministik CScript',
-          desc: 'JSON/YAML bildirimsel şablonlarından doğrudan BIP-341 Taproot (kt1p... Bech32m) ve yığın tabanlı CScript byte koduna derlenen (CMescal), döngüsüz ve re-entrancy korumalı akıllı sözleşme mimarisi. Cüzdan içi görsel tasarımcı, MESCAL Web Studio (20+ kurumsal/kişisel şablon), @kristatech/sdk ve BIP174 PSBT ile 250 KRISTA Coin-Lock, 10 KRISTA Fonlu PoW-Lock (2.880 blok CLTV + 20 blok tampon), Blok 2.500+ kalıcı 0 KRISTA Açık PoW, M-of-N kasa, zaman kilidi, vesting (CSV) ve HTLC takaslarını yerleşik olarak destekler.',
+          desc: 'JSON/YAML bildirimsel şablonlarından doğrudan BIP-341 Taproot (kt1p... Bech32m, BIP-342 OP_CHECKSIGADD), Native SegWit v0 (kt1q...) ve yığın tabanlı CScript byte koduna derlenen (CMescal), döngüsüz ve re-entrancy korumalı akıllı sözleşme mimarisi. Cüzdan içi görsel tasarımcı, MESCAL Web Studio (20+ kurumsal/kişisel şablon), @kristatech/sdk ve BIP174 PSBT ile 250 KRISTA Coin-Lock, 0 KRISTA Ücretsiz Katılım (150 kapasite / 240 blok kira), M-of-N kasa, zaman kilidi, vesting (CSV) ve HTLC takaslarını yerleşik olarak destekler.',
           spec1Name: 'Kilit & Kayıt Protokolü',
-          spec1Val: '250 Coin-Lock / 10 Funded PoW (2.880 CLTV) / 0 Open PoW',
+          spec1Val: '250 Coin-Lock / 0 Free Entry (150 Cap, 240-Blok Kira)',
           spec2Name: 'Desteklenen Şablonlar',
           spec2Val: 'Time-Lock, M-of-N Kasa, Vesting (CSV) & HTLC Takas',
           spec3Name: 'Yürütme & İmza Mimarisi',
-          spec3Val: 'Taproot (kt1p... Bech32m) • CScript (CMescal) • BIP174 PSBT'
+          spec3Val: 'Taproot (kt1p... BIP-342) • SegWit (kt1q...) • CScript & PSBT'
         },
         adam: {
-          tagline: '7+1+3 Dual-Track Komite & 17 Algoritmalı Orantılı VRF',
-          desc: 'Her blok turunda 11 doğrulayıcıdan oluşan 7+1+3 Dual-Track komitesini (7 Masternode, 1 izole 250 KRISTA Coin-Lock, 2 Fonlu 10 KRISTA PoW-Lock ve 1 kalıcı 0 KRISTA Açık PoW) ve 4.200:250:10 orantılı teminat ağırlıklı VRF (ADAM_FAIR_COORD_V4, en az %75 MN tabanı) ile 1 koordinatörü seçen kooperatif konsensüs katmanı. 17 tek geçişli algoritma ve 4.080 3’lü permütasyon kullanır.',
+          tagline: 'KTIP-0016 5+5 Komite & %100 MN Koordinatör VRF',
+          desc: 'KTIP-0016 ile tam rol ayrımı uygulayan kooperatif konsensüs katmanı: Masternode’lar (4.200 KRISTA) madencilik dışında tutulur ve 10 KRISTA PoW-Lock emeklidir; her blok turunda 10-koltuklu ADAM komitesi (5 × 250 KRISTA Coin-Lock + 5 × 0 KRISTA Ücretsiz Katılım [150 madenci kapasitesi, 240 blok kira]) ve %100 MN tabanlı ADAM_MN_COORD_V6 koordinatörü seçilir. 17 tek geçişli algoritma ve 4.080 3’lü permütasyon kullanır.',
           spec1Name: 'Doğrulayıcı Komitesi',
-          spec1Val: '7+1+3 Dual-Track (7 MN + 1 Coin-Lock + 2 Funded + 1 Open PoW)',
+          spec1Val: 'KTIP-0016 5+5 (5 Coin-Lock [250] + 5 Free Entry [0, 150 Cap])',
           spec2Name: 'Bulmaca & ASIC Direnci',
           spec2Val: '17 Tek Geçişli Algoritma + 4.080 3’lü Permütasyon VRF',
           spec3Name: 'Koordinatör Seçimi',
-          spec3Val: '4.200:250:10 Orantılı Teminat VRF (≥%75 MN Tabanı)'
+          spec3Val: 'ADAM_MN_COORD_V6 (%100 MN-Only Koordinatör VRF)'
         },
         pobls: {
-          tagline: 'KTDIP3 BLS12-381 LLMQ Kesinlik & BIP324 Güvenlik Katmanı',
-          desc: 'supranational/blst üzerinde KTDIP3 deterministik operatör anahtarlarını (wallet.dat mnmeta ile masternode.conf emekli) ve BIP324 şifreli P2P v2 ağını kullanan kesinlik katmanı. Blok 4.800’de 4.080’li PoMBL v12 permütasyonu, Blok 5.000 itibarıyla da 3/5–8/15 dinamik LLMQ yeter sayısı (yalnızca imzacıya 1 blok gecikmeli %10 ödül, -5/+5 PoSe) ve XOR mesafe loterisi devreye girer.',
+          tagline: 'KTDIP3 BLS12-381 O(1) LLMQ & BIP324 Güvenlik Katmanı',
+          desc: 'supranational/blst üzerinde KTDIP3 deterministik operatör anahtarlarını (wallet.dat mnmeta) ve BIP324 şifreli P2P v2 ağını kullanan kesinlik katmanı. UPGRADE_MODELD (Mainnet #200) ile 4/5’ten 11/15’e dinamik 2/3+1 BFT LLMQ yeter sayısı (O(1) 99B Kompakt BLS, 1 blok gecikmeli "KTLQ" aktif imzacılara %35’e kadar ödül [M < 25 iken M/25 kademeli geçiş], yalnızca birincil Koordinatöre +5 PoSe, imzacıya -5, 120 blok cooldown) ve XOR mesafe loterisi çalışır.',
           spec1Name: 'Kriptografik Motor',
-          spec1Val: 'supranational/blst (KTDIP3 BLS12-381) • BIP324 P2P v2',
+          spec1Val: 'supranational/blst (KTDIP3 O(1) 99B BLS) • BIP324 P2P v2',
           spec2Name: 'Quorum & Eşik Yapısı',
-          spec2Val: '3/5–8/15 Dinamik LLMQ (Yalnızca İmzacı %10 • -5/+5 PoSe)',
-          spec3Name: 'Aktivasyon & Seçim',
-          spec3Val: 'PoMBL v12 (Blok 4.800) • Model D LLMQ (Blok 5.000)'
+          spec2Val: '4/5–11/15 Dinamik 2/3+1 BFT LLMQ (Lag-1 "KTLQ" ≤%35 • -5/+5 PoSe)',
+          spec3Name: 'Aktivasyon & Geçiş',
+          spec3Val: 'UPGRADE_MODELD (#200) • M < 25 LLMQ Kademeli Geçişi (M/25)'
         },
         modelD: {
-          tagline: 'Sıfır Premine & Eşit Paylaşımlı Model D (%93 Net Havuz)',
-          desc: '210M KRISTA üst sınırına (~204,95M asimptot) ve 0 Premine ilkesine sahip ekonomik model (Blok 2 itibarıyla 17 KRISTA ve her 259.200 blokta -%2,15 azalma). %7 LLMQ yönetimli Geliştirici Hazinesi sonrası %93 net havuz Blok 5.000+ itibarıyla %35 Pasif MN, %40 Eşit Komite (%40/11 = ~%3,64/koltuk), %15 Üretici (PoS’ta %12 Staker [600 blok olgunluk; PoM 1.25x, PoL 3x, PoB 6x] + %3 Koord. + %100 işlem ücreti) ve %10 LLMQ arasında bölüşülür; sahipsiz koltuklar %50 Yakım / %50 Hazine olarak dağıtılır.',
+          tagline: 'Sıfır Premine & KTIP-0016 Model D (%45/%35/%20 • %93 Net)',
+          desc: '210M KRISTA üst sınırına (~204,95M asimptot) ve 0 Premine ilkesine sahip ekonomik model (Blok 2+ 17 KRISTA ve her 259.200 blokta -%2,15 azalma). %7 LLMQ yönetimli Geliştirici Hazinesi (240 blok / 2 saat epoch) sonrası %93 net havuz denge halinde (M ≥ 25 MN) %45 MN (%10 Pasif + %35 İmzacı LLMQ), %35 ADAM (10 koltuk × %3,50) ve %20 Üretici (PoS’ta %17 Staker [600 blok olgunluk, PoL 3x] + %3 Koord. + %100 işlem ücreti) arasında bölüşülür; M < 25 iken kullanılmayan LLMQ payı 0 enflasyonla ADAM madencilerine aktarılır ve KTIP-0015 rewarddb (4.20 KRISTA / 2.880 blok) olgun ödülleri öder, sahipsiz paylar OP_RETURN <"KTBRN"> ile %50 Yakım / %50 Hazine olur.',
           spec1Name: 'Arz & Net Ödül Havuzu',
-          spec1Val: '210M KRISTA (0 Premine) • %93 Net / %7 Hazine',
-          spec2Name: 'Model D Dağılımı (Blok 5.000+)',
-          spec2Val: '%35 Pasif MN / %40 Eşit Komite / %15 Üretici / %10 LLMQ',
-          spec3Name: 'Eşit Komite & Yakım Kuralı',
-          spec3Val: '%40/11 Eşit Koltuk (~%3,64) • %50 Sahipsiz Yakım / %50 Hazine'
+          spec1Val: '210M KRISTA (0 Premine) • %93 Net / %7 Hazine (240-Blok)',
+          spec2Name: 'Model D Dağılımı (M ≥ 25)',
+          spec2Val: '%45 MN (%10+%35 LLMQ) / %35 ADAM / %20 Üretici (%17+%3)',
+          spec3Name: 'Erken Geçiş & KTIP-0015',
+          spec3Val: 'M < 25 LLMQ→ADAM Geçişi (0 Enflasyon) • KTBRN %50/%50'
         }
       }
     },
@@ -301,23 +301,23 @@ export const translations: Record<string, any> = {
       circulatingSupply: 'Max Supply (0 Premine)',
       hardcap: '210M KRISTA • 93% Net Reward Pool',
       masternodes: 'Active Validator Committee',
-      masternodeCollateral: '4,200 KRISTA Collateral • 250 / 10 / 0 KRISTA Lock',
+      masternodeCollateral: '4,200 KRISTA MN • 250 / 0 KRISTA (150 Cap) ADAM',
       tps: 'Network Finality Time',
-      blockSpacing: '30s Block • Model D (35%/40%/15%/10%)',
+      blockSpacing: '30s Block • Model D (45%/35%/20%)',
       coreTechTitle: 'Core Technologies',
-      coreTechSubtitle: 'Innovative engineering works powering the KristaTech Core v1.5.9.0 (Proto 70983) network.',
+      coreTechSubtitle: 'Innovative engineering works powering the KristaTech Core v2.3.1.0 (Proto 71009) network.',
       viewTechBtn: 'Review Details',
       adam: {
-        title: 'ADAM Consensus (7+1+3 Dual-Track)',
-        desc: 'Consensus model utilizing Verifiable Random Functions (VRF) and rolling-seed mechanism. Selects an 11-validator 7+1+3 Dual-Track committee (7 Masternodes, 1 isolated 250 KRISTA Coin-Lock, 2 Funded 10 KRISTA PoW-Lock, and 1 permanent 0 KRISTA Open PoW) plus 1 coordinator via 4,200:250:10 Proportional Capital VRF (ADAM_FAIR_COORD_V4, ≥75% MN floor); uses 17 uniform single-pass algorithms and 4,080 3-permutations (X11KVS reserved for PoW Registration).'
+        title: 'ADAM Consensus (KTIP-0016 5+5)',
+        desc: 'Consensus model utilizing Verifiable Random Functions (VRF) and rolling-seed mechanics with strict KTIP-0016 role separation: Masternodes are separated from mining and 10 KRISTA PoW-Lock is retired; a 5+5 10-seat ADAM committee (5 × 250 KRISTA Coin-Lock + 5 × 0 KRISTA Free Entry [150-miner cap, 240-block lease]) pairs with 100% MN-only ADAM_MN_COORD_V6 coordinator election, 17 uniform single-pass algorithms, and 4,080 3-permutations (X11KVS reserved for PoW Registration).'
       },
       pobls: {
         title: 'Proof of BLS (PoBLS)',
-        desc: 'Cryptographic finality layer powered by supranational/blst, KTDIP3 deterministic operator keys (wallet.dat mnmeta, retiring masternode.conf), and BIP324 encrypted P2P v2 transport. PoMBL v12 (4,080 permutations) activates at Block 4,800, followed by dynamic 3-of-5 to 8-of-15 BLS12-381 LLMQ quorums (signer-only 10% reward, 1-block lag, -5/+5 PoSe) at Block 5,000.'
+        desc: 'Cryptographic finality layer powered by supranational/blst, KTDIP3 deterministic operator keys (wallet.dat mnmeta), and BIP324 encrypted P2P v2 transport. Following UPGRADE_MODELD (Mainnet #200), dynamic 4-of-5 to 11-of-15 (2/3+1 BFT) BLS12-381 LLMQ quorums enforce finality with O(1) 99-byte Compact BLS, lag-1 "KTLQ" signer rewards up to 35% (M/25 early-MN ramp-in for M < 25), and -5/+5 PoSe.'
       },
       mescal: {
         title: 'MESCAL Contracts',
-        desc: 'Deterministic MESCAL v2 Taproot (kt1p... Bech32m) and CScript (CMescal) smart contract engine with predictable byte-sized fees and zero gas wars. Powered by the in-wallet JSON/YAML visual designer and BIP174 PSBT, natively supporting 250 KRISTA Coin-Lock, 10 KRISTA Funded PoW-Lock (2,880-block CLTV + 20-block wallet buffer), Block 2,500+ permanent 0 KRISTA Open-Entry PoW, M-of-N vaults, time-locks, vesting (CSV), and HTLC swaps.'
+        desc: 'Deterministic MESCAL v2 Taproot (kt1p... Bech32m, BIP-342 OP_CHECKSIGADD), Native SegWit v0 (kt1q...), and CScript (CMescal) smart contract engine with predictable byte-sized fees and zero gas wars. Powered by the in-wallet JSON/YAML visual designer and BIP174 PSBT, natively supporting 250 KRISTA Coin-Lock, 0 KRISTA Free Entry, M-of-N vaults, time-locks, vesting (CSV), and HTLC swaps.'
       },
       heroBadge: 'Shaping the Tomorrows',
       heroTitleStart: 'Building the Technological',
@@ -333,7 +333,7 @@ export const translations: Record<string, any> = {
       teaserAboutDesc: 'We transform ideas and digital assets into the clearest, most durable, and scalable structures. Learn about our transparent, secure, and human-centric ecosystem.',
       teaserAboutBtn: 'Detailed Info About Us',
       teaserProjectsTitle: 'Our Projects',
-      teaserProjectsDesc: 'Explore our vast tech ecosystem featuring our Layer-1 hybrid blockchain KristaTech (KRISTA), SPV/Electrum 1.4 multi-wallet suite, Block Explorer v2.1 (OpenAPI & SSE), FastChange Exchange, and creative Web3 initiatives.',
+      teaserProjectsDesc: 'Explore our vast tech ecosystem featuring our Layer-1 hybrid blockchain KristaTech (KRISTA), SPV/Electrum 1.4 multi-wallet suite, Block Explorer v2.3.1 (OpenAPI & SSE), FastChange Exchange, and creative Web3 initiatives.',
       teaserProjectsBtn: 'Explore the Ecosystem',
       teaserLabTitle: 'Kristal Laboratory',
       teaserLabDesc: 'Personalize the 3D Crystal Designer or test the PoBLS consensus lottery simulator to interactively experience our blockchain technology.',
@@ -369,27 +369,27 @@ export const translations: Record<string, any> = {
       desc: 'Our projects working on the KristaTech infrastructure that simplify and enrich the blockchain experience.',
       category: 'Category',
       features: 'Features',
-      kristatechDesc: 'Powered by Core v1.5.9.0 (Proto 70983), a hybrid Layer-1 blockchain network combining UPGRADE_FAIRNESS, KTDIP3 deterministic Masternodes (wallet.dat mnmeta), BIP324 encrypted P2P v2, 17 uniform algorithms (4,080 3-permutations) & 7+1+3 Dual-Track ADAM consensus, dynamic BLS12-381 LLMQs, Equal-Pay Model D (35%/40%/15%/10% + 50% Burn), and MESCAL v2 Taproot (kt1p...) with a complete client stack: 9-tab Qt Core, @kristatech/sdk (17 languages), Electrum 1.4 SPV wallets (Lite PWA, Mobile Capacitor, window.krista MV3 Browser Extension), MESCAL Web Studio, Treasury Portal, and Miner Manager.',
+      kristatechDesc: 'Powered by Core v2.3.1.0 (Proto 71009), a hybrid Layer-1 blockchain network combining UPGRADE_MODELD (#200), KTDIP3 deterministic Masternodes (wallet.dat mnmeta), BIP324 encrypted P2P v2, 17 uniform algorithms (4,080 3-permutations), KTIP-0016 5+5 ADAM consensus (5 Coin-Lock 250 + 5 Free Entry 0 KRISTA, 150 cap, 240-block lease, ADAM_MN_COORD_V6), O(1) 99B dynamic 2/3+1 BFT BLS12-381 LLMQs, Model D (45% MN / 35%+ ADAM / 20% Producer with 0%-inflation M<25 ramp-in), KTIP-0015 rewarddb + OP_RETURN <"KTBRN">, and MESCAL v2 Taproot (kt1p...) / SegWit v0 (kt1q...) with a complete client stack: 9-tab Qt Core, @kristatech/sdk (17 languages), Electrum 1.4 SPV wallets (Lite PWA, Mobile Capacitor, window.krista MV3 Browser Extension), MESCAL Web Studio, Treasury Portal, and Miner Manager.',
       activeProjects: 'Active Projects',
       projectsDesc: 'Our innovative technology ventures sprouting in our own laboratory, each bringing a different perspective to the decentralized future.',
       kristatech: {
-        category: 'Layer-1 Blockchain • Core v1.5.9.0',
+        category: 'Layer-1 Blockchain • Core v2.3.1.0',
         title: 'KristaTech Coin (KRISTA)',
-        text: 'Powered by Core v1.5.9.0 (Proto 70983), a hybrid Layer-1 blockchain network combining UPGRADE_FAIRNESS, KTDIP3 deterministic Masternodes (wallet.dat mnmeta), BIP324 encrypted P2P v2, 17 uniform algorithms (4,080 3-permutations) & 7+1+3 Dual-Track ADAM consensus, dynamic BLS12-381 LLMQs, Equal-Pay Model D (35%/40%/15%/10% + 50% Burn), and MESCAL v2 Taproot (kt1p...) with a complete client stack: 9-tab Qt Core, @kristatech/sdk (17 languages), Electrum 1.4 SPV wallets (Lite PWA, Mobile Capacitor, window.krista MV3 Browser Extension), MESCAL Web Studio, Treasury Portal, and Miner Manager.',
-        feature1: 'ADAM 7+1+3, KTDIP3 (wallet.dat) & BIP324 P2P',
-        feature2: 'Model D (35% MN / 40% Equal Committee / 15% Producer / 10% LLMQ)',
-        feature3: 'MESCAL v2 Taproot (kt1p...) & Electrum 1.4 SPV Wallets',
+        text: 'Powered by Core v2.3.1.0 (Proto 71009), a hybrid Layer-1 blockchain network combining UPGRADE_MODELD (#200), KTDIP3 deterministic Masternodes (wallet.dat mnmeta), BIP324 encrypted P2P v2, 17 uniform algorithms (4,080 3-permutations), KTIP-0016 5+5 ADAM consensus (5 Coin-Lock 250 + 5 Free Entry 0 KRISTA, 150 cap, 240-block lease, ADAM_MN_COORD_V6), O(1) 99B dynamic 2/3+1 BFT BLS12-381 LLMQs, Model D (45% MN / 35%+ ADAM / 20% Producer with 0%-inflation M<25 ramp-in), KTIP-0015 rewarddb + OP_RETURN <"KTBRN">, and MESCAL v2 Taproot (kt1p...) / SegWit v0 (kt1q...) with a complete client stack: 9-tab Qt Core, @kristatech/sdk (17 languages), Electrum 1.4 SPV wallets (Lite PWA, Mobile Capacitor, window.krista MV3 Browser Extension), MESCAL Web Studio, Treasury Portal, and Miner Manager.',
+        feature1: 'KTIP-0016 5+5 ADAM, KTDIP3 (wallet.dat) & BIP324 P2P',
+        feature2: 'Model D (45% MN [10%+35% LLMQ] / 35%+ ADAM / 20% Producer)',
+        feature3: 'MESCAL v2 Taproot (kt1p...), SegWit (kt1q...) & Electrum 1.4 SPV',
         link1: 'Visit KristaTech Coin'
       },
       explorer: {
-        category: 'Blockchain Explorer & REST/SSE API v2.1',
+        category: 'Blockchain Explorer & REST/SSE API v2.3.1',
         title: 'KristaTech Block Explorer',
-        text: 'Explorer v2.1 interface featuring an OpenAPI-documented REST & SSE API, live event streaming, wallet/exchange & contract endpoints, real-time MESCAL v2 Taproot tracking, Model D reward splits, 50% unclaimed-seat burns, and 7+1+3 validator analytics.',
-        feature1: 'REST & SSE API v2.1 (OpenAPI) + Live Stream',
-        feature2: 'Model D, Burn & 7+1+3 Validator Analytics',
-        feature3: 'Bech32m Taproot (kt1p...), Wallet/Exchange & Contract API',
+        text: 'Explorer v2.3.1 interface featuring an OpenAPI-documented REST & SSE API, live event streaming, wallet/exchange & contract endpoints, real-time MESCAL v2 Taproot tracking, Model D 45/35/20 + M<25 LLMQ ramp-in splits, KTIP-0015 rewarddb & OP_RETURN <"KTBRN"> burns, and KTIP-0016 5+5 validator analytics.',
+        feature1: 'REST & SSE API v2.3.1 (OpenAPI) + Live Stream',
+        feature2: 'Model D 45/35/20, KTIP-0015/KTBRN & 5+5 Validator Analytics',
+        feature3: 'Taproot (kt1p...), SegWit (kt1q...), Wallet/Exchange & Contract API',
         link1: 'Launch Explorer',
-        link2: 'API Docs (v2.1)'
+        link2: 'API Docs (v2.3.1)'
       },
       velvet: {
         category: 'Creative Web3 Game',
@@ -484,43 +484,43 @@ export const translations: Record<string, any> = {
       tech: {
         mescal: {
           tagline: 'MESCAL v2 Taproot (kt1p...) & Deterministic CScript',
-          desc: 'Deterministic, loop-free declarative smart contract architecture (CMescal) compiling JSON/YAML templates directly to BIP-341 Taproot (kt1p... Bech32m) and stack-based CScript bytecode while preventing re-entrancy vulnerabilities. Via the in-wallet visual designer, MESCAL Web Studio (20+ enterprise/personal templates), @kristatech/sdk, and BIP174 PSBT, natively supports 250 KRISTA Coin-Lock, 10 KRISTA Funded PoW-Lock (2,880-block CLTV + 20-block buffer), Block 2,500+ permanent 0 KRISTA Open PoW, M-of-N vaults, time-locks, vesting (CSV), and HTLC swaps.',
+          desc: 'Deterministic, loop-free declarative smart contract architecture (CMescal) compiling JSON/YAML templates directly to BIP-341 Taproot (kt1p... Bech32m, BIP-342 OP_CHECKSIGADD), Native SegWit v0 (kt1q...), and stack-based CScript bytecode while preventing re-entrancy vulnerabilities. Via the in-wallet visual designer, MESCAL Web Studio (20+ enterprise/personal templates), @kristatech/sdk, and BIP174 PSBT, natively supports 250 KRISTA Coin-Lock, 0 KRISTA Free Entry (150 cap / 240-block lease), M-of-N vaults, time-locks, vesting (CSV), and HTLC swaps.',
           spec1Name: 'Lock & Registration Protocol',
-          spec1Val: '250 Coin-Lock / 10 Funded PoW (2,880 CLTV) / 0 Open PoW',
+          spec1Val: '250 Coin-Lock / 0 Free Entry (150 Cap, 240-Block Lease)',
           spec2Name: 'Supported Templates',
           spec2Val: 'Time-Lock, M-of-N Vault, Vesting (CSV) & HTLC Swap',
           spec3Name: 'Execution & Signing Stack',
-          spec3Val: 'Taproot (kt1p... Bech32m) • CScript (CMescal) • BIP174 PSBT'
+          spec3Val: 'Taproot (kt1p... BIP-342) • SegWit (kt1q...) • CScript & PSBT'
         },
         adam: {
-          tagline: '7+1+3 Dual-Track Committee & 17-Algorithm Proportional VRF',
-          desc: 'Cooperative consensus layer electing an 11-validator 7+1+3 Dual-Track committee (7 Masternodes, 1 isolated 250 KRISTA Coin-Lock, 2 Funded 10 KRISTA PoW-Lock, and 1 permanent 0 KRISTA Open PoW) plus 1 coordinator via 4,200:250:10 Proportional Capital VRF (ADAM_FAIR_COORD_V4, ≥75% MN floor). Uses 17 uniform single-pass algorithms and 4,080 3-permutations.',
+          tagline: 'KTIP-0016 5+5 Committee & 100% MN Coordinator VRF',
+          desc: 'Cooperative consensus layer enforcing strict KTIP-0016 role separation: Masternodes (4,200 KRISTA) are separated from mining and 10 KRISTA PoW-Lock is retired; each round pairs a 10-seat ADAM committee (5 × 250 KRISTA Coin-Lock + 5 × 0 KRISTA Free Entry [150-miner cap, 240-block lease]) with 100% MN-only ADAM_MN_COORD_V6 coordinator election. Uses 17 uniform single-pass algorithms and 4,080 3-permutations.',
           spec1Name: 'Validator Committee',
-          spec1Val: '7+1+3 Dual-Track (7 MN + 1 Coin-Lock + 2 Funded + 1 Open PoW)',
+          spec1Val: 'KTIP-0016 5+5 (5 Coin-Lock [250] + 5 Free Entry [0, 150 Cap])',
           spec2Name: 'Puzzle & ASIC Resistance',
           spec2Val: '17 Uniform Algorithms + 4,080 3-Permutation VRF',
           spec3Name: 'Coordinator Election',
-          spec3Val: '4,200:250:10 Proportional Capital VRF (≥75% MN Floor)'
+          spec3Val: 'ADAM_MN_COORD_V6 (100% MN-Only Coordinator VRF)'
         },
         pobls: {
-          tagline: 'KTDIP3 BLS12-381 LLMQ Finality & BIP324 Security Layer',
-          desc: 'Cryptographic finality layer powered by supranational/blst, KTDIP3 deterministic operator keys (wallet.dat mnmeta, retiring masternode.conf), and BIP324 encrypted P2P v2 transport. PoMBL v12 (4,080 permutations) activates at Block 4,800, followed at Block 5,000 by dynamic 3-of-5 to 8-of-15 LLMQ threshold finality (signer-only 10% reward, 1-block lag, -5/+5 PoSe) and XOR distance selection.',
+          tagline: 'KTDIP3 BLS12-381 O(1) LLMQ & BIP324 Security Layer',
+          desc: 'Cryptographic finality layer powered by supranational/blst, KTDIP3 deterministic operator keys (wallet.dat mnmeta), and BIP324 encrypted P2P v2 transport. Following UPGRADE_MODELD (Mainnet #200), dynamic 4-of-5 to 11-of-15 (2/3+1 BFT) LLMQ threshold finality enforces O(1) 99B Compact BLS, lag-1 "KTLQ" signer rewards up to 35% (M/25 ramp-in for M < 25), +5 PoSe for primary Coordinator only, -5 PoSe for LLMQ signers (120-block cooldown), and XOR distance selection.',
           spec1Name: 'Cryptographic Engine',
-          spec1Val: 'supranational/blst (KTDIP3 BLS12-381) • BIP324 P2P v2',
+          spec1Val: 'supranational/blst (KTDIP3 O(1) 99B BLS) • BIP324 P2P v2',
           spec2Name: 'Quorum & Threshold Model',
-          spec2Val: '3/5–8/15 Dynamic LLMQ (Signer-Only 10% • -5/+5 PoSe)',
-          spec3Name: 'Activation & Selection',
-          spec3Val: 'PoMBL v12 (Block 4,800) • Model D LLMQ (Block 5,000)'
+          spec2Val: '4/5–11/15 Dynamic 2/3+1 BFT LLMQ (Lag-1 "KTLQ" ≤35% • -5/+5 PoSe)',
+          spec3Name: 'Activation & Ramp-In',
+          spec3Val: 'UPGRADE_MODELD (#200) • M < 25 LLMQ Ramp-In (M/25)'
         },
         modelD: {
-          tagline: 'Zero Premine & Equal-Pay Model D (93% Net Pool)',
-          desc: 'Economic model with a 210M KRISTA hard cap (~204.95M asymptote), 0 Premine, 17 KRISTA Block 2+ emission, and -2.15% decay per 259,200 blocks. After the 7% LLMQ-governed Developer Treasury, the 93% net pool from Block 5,000+ splits 35% Passive MN, 40% Equal-Pay Committee (40%/11 = ~3.64%/seat), 15% Producer (in PoS: 12% Staker [600-block maturity; PoM 1.25x, PoL 3x, PoB 6x] + 3% Coord + 100% tx fees), and 10% LLMQ; unclaimed shares split 50% Burn / 50% Treasury.',
+          tagline: 'Zero Premine & KTIP-0016 Model D (45%/35%/20% • 93% Net)',
+          desc: 'Economic model with a 210M KRISTA hard cap (~204.95M asymptote), 0 Premine, 17 KRISTA Block 2+ emission, and -2.15% decay per 259,200 blocks. After the 7% LLMQ-governed Developer Treasury (240-block / 2h epoch), the 93% net pool at steady state (M ≥ 25 MNs) splits 45% MN (10% Passive + 35% LLMQ), 35% ADAM (10 seats × 3.50%), and 20% Producer (in PoS: 17% Staker [600-block maturity, PoL 3x] + 3% Coord + 100% tx fees); while M < 25, unused LLMQ share shifts to ADAM miners at 0% inflation, KTIP-0015 rewarddb (4.20 KRISTA / 2,880 blocks) flushes matured rewards, and unclaimed shares split 50% Burn / 50% Treasury via OP_RETURN <"KTBRN">.',
           spec1Name: 'Supply & Net Reward Pool',
-          spec1Val: '210M KRISTA (0 Premine) • 93% Net / 7% Treasury',
-          spec2Name: 'Model D Split (Block 5,000+)',
-          spec2Val: '35% Passive MN / 40% Equal Committee / 15% Producer / 10% LLMQ',
-          spec3Name: 'Equal-Pay & Deflation Rule',
-          spec3Val: '40%/11 Equal Seat (~3.64%) • 50% Unclaimed Burn / 50% Treasury'
+          spec1Val: '210M KRISTA (0 Premine) • 93% Net / 7% Treasury (240-Block)',
+          spec2Name: 'Model D Split (M ≥ 25)',
+          spec2Val: '45% MN (10%+35% LLMQ) / 35% ADAM / 20% Producer (17%+3%)',
+          spec3Name: 'Ramp-In & KTIP-0015',
+          spec3Val: 'M < 25 LLMQ→ADAM Shift (0% Inflation) • KTBRN 50%/50%'
         }
       }
     },
